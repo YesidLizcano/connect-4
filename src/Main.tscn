@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bc21pbnvhjbay"]
+
+[ext_resource type="Script" uid="uid://b5s6qchc01omj" path="res://src/Application/GameManager.gd" id="1_4gxt3"]
+[ext_resource type="Script" uid="uid://bjfejs1byaymn" path="res://src/main.gd" id="1_chrbn"]
+[ext_resource type="Script" uid="uid://cbn2fft32geac" path="res://src/Presentation/BoardView2D.gd" id="3_5qjmp"]
+
+[node name="Main" type="Node2D" unique_id=1733350543]
+script = ExtResource("1_chrbn")
+
+[node name="GameManager" type="Node" parent="." unique_id=133865462]
+script = ExtResource("1_4gxt3")
+
+[node name="BoardView2D" type="Node2D" parent="." unique_id=271407307]
+script = ExtResource("3_5qjmp")

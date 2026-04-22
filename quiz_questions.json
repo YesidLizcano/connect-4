@@ -1,0 +1,238 @@
+{
+  "easy": [
+    {
+      "question": "¿Qué palabra clave se usa para definir una función en Python?",
+      "options": ["func", "def", "function", "lambda"],
+      "correct_index": 1
+    },
+    {
+      "question": "¿Cuál es el resultado de 2 + 2?",
+      "options": ["3", "4", "5", "6"],
+      "correct_index": 1
+    },
+    {
+      "question": "¿Qué función se usa para mostrar texto en pantalla en Python?",
+      "options": ["echo()", "print()", "write()", "display()"],
+      "correct_index": 1
+    },
+    {
+      "question": "¿Cuál es el tipo de dato de \"Hola\" en Python?",
+      "options": ["int", "string", "float", "boolean"],
+      "correct_index": 1
+    },
+    {
+      "question": "¿Cuál operador se usa para multiplicar?",
+      "options": ["+", "*", "/", "%"],
+      "correct_index": 1
+    },
+    {
+      "question": "¿Qué estructura se usa para repetir código varias veces?",
+      "options": ["if", "loop", "for", "case"],
+      "correct_index": 2
+    },
+    {
+      "question": "¿Cuál es una lista válida en Python?",
+      "options": ["(1,2,3)", "[1,2,3]", "{1,2,3}", "<1,2,3>"],
+      "correct_index": 1
+    },
+    {
+      "question": "¿Qué hace la función input()?",
+      "options": ["Imprime texto", "Recibe datos del usuario", "Borra datos", "Cierra el programa"],
+      "correct_index": 1
+    },
+    {
+      "question": "¿Qué resultado da print(3 + 5)?",
+      "options": ["8", "35", "15", "Error"],
+      "correct_index": 0
+    },
+    {
+      "question": "¿Cómo se accede al primer elemento de una lista?",
+      "options": ["lista(0)", "lista[0]", "lista{0}", "lista<0>"],
+      "correct_index": 1
+    },
+    {
+      "question": "¿Qué valor representa verdadero en Python?",
+      "options": ["True", "Yes", "1", "On"],
+      "correct_index": 0
+    },
+    {
+      "question": "¿Qué hace len()?",
+      "options": ["Multiplica", "Cuenta elementos", "Divide", "Ordena"],
+      "correct_index": 1
+    },
+    {
+      "question": "¿Qué operador se usa para sumar?",
+      "options": ["+", "-", "*", "/"],
+      "correct_index": 0
+    },
+    {
+      "question": "¿Cuál es el resultado de print(10 - 3)?",
+      "options": ["7", "13", "3", "Error"],
+      "correct_index": 0
+    }
+  ],
+  "medium": [
+    {
+      "question": "¿Cómo se llama el método para añadir un elemento a una lista?",
+      "options": ["add", "push", "append", "insert"],
+      "correct_index": 2
+    },
+    {
+      "question": "¿Qué hace el operador == en Python?",
+      "options": ["Asignar valor", "Comparar igualdad", "Multiplicar", "Crear variable"],
+      "correct_index": 1
+    },
+    {
+      "question": "¿Qué imprime print(len(\"Python\"))?",
+      "options": ["5", "6", "7", "Error"],
+      "correct_index": 1
+    },
+    {
+      "question": "¿Qué estructura permite ejecutar código solo si se cumple una condición?",
+      "options": ["for", "if", "loop", "repeat"],
+      "correct_index": 1
+    },
+    {
+      "question": "¿Cuál es el resultado de 10 % 3?",
+      "options": ["3", "1", "0", "10"],
+      "correct_index": 1
+    },
+    {
+      "question": "¿Qué imprime este código: print(2 * 3 + 1)?",
+      "options": ["7", "9", "6", "5"],
+      "correct_index": 0
+    },
+    {
+      "question": "¿Qué palabra se usa para crear un bucle en Python?",
+      "options": ["loop", "for", "iterate", "cycle"],
+      "correct_index": 1
+    },
+    {
+      "question": "¿Qué método elimina el último elemento de una lista?",
+      "options": ["delete()", "pop()", "remove()", "clear()"],
+      "correct_index": 1
+    },
+    {
+      "question": "¿Qué hace break en un bucle?",
+      "options": ["Lo repite", "Lo detiene", "Lo reinicia", "Lo ignora"],
+      "correct_index": 1
+    },
+    {
+      "question": "¿Qué hace continue en un bucle?",
+      "options": ["Detiene el programa", "Salta a la siguiente iteración", "Borra variables", "Termina el bucle"],
+      "correct_index": 1
+    },
+    {
+      "question": "¿Cuál es el resultado de print(5 > 3)?",
+      "options": ["True", "False", "5", "Error"],
+      "correct_index": 0
+    },
+    {
+      "question": "¿Qué palabra clave define una clase en Python?",
+      "options": ["object", "class", "struct", "type"],
+      "correct_index": 1
+    },
+    {
+      "question": "¿Qué hace range(5)?",
+      "options": ["Genera números del 0 al 4", "Genera números del 1 al 5", "Genera solo 5", "Error"],
+      "correct_index": 0
+    },
+    {
+      "question": "¿Qué imprime print(\"Hola\" * 2)?",
+      "options": ["HolaHola", "Hola 2", "Error", "2Hola"],
+      "correct_index": 0
+    }
+  ],
+  "hard": [
+    {
+      "question": "¿Qué es un decorador en Python?",
+      "options": [
+        "Una clase",
+        "Un bucle",
+        "Una función que modifica a otra",
+        "Un tipo de variable"
+      ],
+      "correct_index": 2
+    },
+    {
+      "question": "¿Qué estructura almacena pares clave-valor?",
+      "options": ["Lista", "Tupla", "Diccionario", "Set"],
+      "correct_index": 2
+    },
+    {
+      "question": "¿Qué imprime bool(0)?",
+      "options": ["True", "False", "0", "Error"],
+      "correct_index": 1
+    },
+    {
+      "question": "¿Qué palabra clave se usa para manejar excepciones?",
+      "options": ["catch", "try", "error", "handle"],
+      "correct_index": 1
+    },
+    {
+      "question": "¿Qué palabra se usa para capturar una excepción?",
+      "options": ["except", "catch", "error", "handle"],
+      "correct_index": 0
+    },
+    {
+      "question": "¿Qué hace pass en Python?",
+      "options": ["Detiene el programa", "No hace nada", "Elimina código", "Imprime texto"],
+      "correct_index": 1
+    },
+    {
+      "question": "¿Qué tipo de estructura es (1,2,3)?",
+      "options": ["Lista", "Tupla", "Diccionario", "Set"],
+      "correct_index": 1
+    },
+    {
+      "question": "¿Qué función convierte texto a número entero?",
+      "options": ["str()", "int()", "float()", "num()"],
+      "correct_index": 1
+    },
+    {
+      "question": "¿Qué hace enumerate()?",
+      "options": [
+        "Cuenta elementos",
+        "Devuelve índice y valor",
+        "Ordena lista",
+        "Duplica lista"
+      ],
+      "correct_index": 1
+    },
+    {
+      "question": "¿Qué palabra clave permite importar módulos?",
+      "options": ["load", "import", "include", "require"],
+      "correct_index": 1
+    },
+    {
+      "question": "¿Qué hace sorted()?",
+      "options": [
+        "Ordena elementos",
+        "Borra lista",
+        "Cuenta elementos",
+        "Convierte texto"
+      ],
+      "correct_index": 0
+    },
+    {
+      "question": "¿Qué método elimina un elemento específico de una lista?",
+      "options": ["remove()", "pop()", "delete()", "erase()"],
+      "correct_index": 0
+    },
+    {
+      "question": "¿Qué devuelve type(5)?",
+      "options": ["int", "number", "float", "type"],
+      "correct_index": 0
+    },
+    {
+      "question": "¿Qué significa OOP en programación?",
+      "options": [
+        "Optimized Output Programming",
+        "Object Oriented Programming",
+        "Open Object Protocol",
+        "Ordered Operation Process"
+      ],
+      "correct_index": 1
+    }
+  ]
+}

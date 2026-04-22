@@ -1,0 +1,94 @@
+{
+  "easy_challenges": [
+    {
+      "id": 1,
+      "title": "Función Print",
+      "instructions": "Corrige la sintaxis para imprimir 'Hola Mundo' en Python 3.",
+      "initial_code": "print 'Hola Mundo'",
+      "correct_code": "print('Hola Mundo')",
+      "time_limit": 15,
+      "hint": "Python 3 requiere paréntesis para la función print."
+    },
+    {
+      "id": 2,
+      "title": "Suma de Enteros",
+      "instructions": "Corrige el error de tipo para sumar el número 5 con la variable edad.",
+      "initial_code": "edad = '10'\ntotal = 5 + edad",
+      "correct_code": "edad = 10\ntotal = 5 + edad",
+      "time_limit": 20,
+      "hint": "No puedes sumar un entero con un texto (string)."
+    },
+    {
+      "id": 3,
+      "title": "Operador de Igualdad",
+      "instructions": "Corrige el condicional para comparar si 'a' es igual a 10.",
+      "initial_code": "a = 10\nif a = 10:\n    print('Es 10')",
+      "correct_code": "a = 10\nif a == 10:\n    print('Es 10')",
+      "time_limit": 15,
+      "hint": "Usa '==' para comparar y '=' para asignar valores."
+    },
+    {
+      "id": 4,
+      "title": "Comentarios en Python",
+      "instructions": "Cambia el formato de comentario al estilo correcto de Python.",
+      "initial_code": "// Esto es un comentario\nx = 5",
+      "correct_code": "# Esto es un comentario\nx = 5",
+      "time_limit": 10,
+      "hint": "Python usa el símbolo de almohadilla (#) para comentarios de una línea."
+    },
+    {
+      "id": 5,
+      "title": "Variables Válidas",
+      "instructions": "Cambia el nombre de la variable para que no use una palabra reservada.",
+      "initial_code": "class = 'Sistemas'",
+      "correct_code": "curso = 'Sistemas'",
+      "time_limit": 15,
+      "hint": "'class' es una palabra clave protegida en Python."
+    },
+    {
+      "id": 6,
+      "title": "Listas Básicas",
+      "instructions": "Crea una lista llamada 'items' que contenga los números 1, 2 y 3.",
+      "initial_code": "items = (1, 2, 3)",
+      "correct_code": "items = [1, 2, 3]",
+      "time_limit": 15,
+      "hint": "Las listas usan corchetes [], las tuplas usan paréntesis ()."
+    },
+    {
+      "id": 7,
+      "title": "Cierre de Cadenas",
+      "instructions": "Corrige las comillas para que el string sea válido.",
+      "initial_code": "msg = 'Hola\"",
+      "correct_code": "msg = 'Hola'",
+      "time_limit": 10,
+      "hint": "Debes cerrar el string con el mismo tipo de comilla con el que iniciaste."
+    },
+    {
+      "id": 8,
+      "title": "Entrada de Datos",
+      "instructions": "Asegura que el dato ingresado se convierta a un número entero.",
+      "initial_code": "n = input('Dame un numero')",
+      "correct_code": "n = int(input('Dame un numero'))",
+      "time_limit": 20,
+      "hint": "input() siempre devuelve un string; usa int() para transformarlo."
+    },
+    {
+      "id": 9,
+      "title": "Booleanos",
+      "instructions": "Asigna el valor lógico 'Verdadero' a la variable 'activo'.",
+      "initial_code": "activo = true",
+      "correct_code": "activo = True",
+      "time_limit": 10,
+      "hint": "En Python, los valores booleanos True y False inician con mayúscula."
+    },
+    {
+      "id": 10,
+      "title": "Multiplicación",
+      "instructions": "Usa el operador correcto para multiplicar x por 2.",
+      "initial_code": "x = 5\nres = x x 2",
+      "correct_code": "x = 5\nres = x * 2",
+      "time_limit": 10,
+      "hint": "El asterisco (*) es el operador de multiplicación en programación."
+    }
+  ]
+}
