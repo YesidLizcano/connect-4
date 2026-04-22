@@ -1,5 +1,9 @@
 extends Node2D
 
+const LEFT_PANEL_WIDTH = 300
+const RIGHT_PANEL_WIDTH = 300
+
+
 @onready var game_manager = get_node_or_null("GameManager")
 @onready var board_view = get_node_or_null("BoardView2D")
 
@@ -69,16 +73,28 @@ func _ready():
 	hud_layer.layer = 10 
 	add_child(hud_layer)
 	
+	var ui_root = _create_ui_containers()
+	hud_layer.add_child(ui_root)
+	
 	var streak_bar = StreakBar.new()
-	streak_bar.position = Vector2(20, 20) # Extremo IZQUIERDO
-	hud_layer.add_child(streak_bar)
+	var left_panel = ui_root.get_node("LeftPanel")
+	left_panel.add_child(streak_bar)
+	
 	game_manager.connect_streak_bar(streak_bar)
 	game_manager.turn_changed.connect(streak_bar.on_turn_changed)
+	game_manager.quiz_ui_created.connect(_on_quiz_ui_created)
 	
 	var repo = QuestionRepo.new()
 	var path = "res://quiz_questions.json"
 	game_manager.quiz_service = QuizService.new(repo, path)
 	print("--- MAIN READY ---")
+
+func _on_quiz_ui_created(quiz_instance: QuizUI):
+	var hud = get_node_or_null("HUDLayer")
+	if hud:
+		var right_panel = hud.get_node_or_null("UIRoot/RightPanel")
+		if right_panel:
+			right_panel.add_child(quiz_instance)
 
 func _on_topic_changed(new_path: String):
 	if game_manager and game_manager.quiz_service:
@@ -102,6 +118,39 @@ func _on_start_requested():
 	var hud = get_node_or_null("HUDLayer")
 	if hud:
 		hud.show()
-		
+		# Align board view with the center panel
+		var center_panel = hud.get_node_or_null("UIRoot/CenterPanel")
+		if center_panel:
+			await get_tree().process_frame # Wait one frame for containers to settle
+			var center_pos = center_panel.get_global_rect().get_center()
+			board_view.global_position = center_pos - board_view.get_rect().size / 2
+			
 	game_manager.start_new_game() 
+
+func _create_ui_containers():
+	var ui_root = HBoxContainer.new()
+	ui_root.name = "UIRoot"
+	ui_root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	ui_root.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	ui_root.size_flags_vertical = Control.SIZE_EXPAND_FILL
+
+	var left_panel = PanelContainer.new()
+	left_panel.name = "LeftPanel"
+	left_panel.custom_minimum_size.x = LEFT_PANEL_WIDTH
+	left_panel.size_flags_horizontal = Control.SHRINK_BEGIN
+
+	var center_panel = CenterContainer.new()
+	center_panel.name = "CenterPanel"
+	center_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	
+	var right_panel = PanelContainer.new()
+	right_panel.name = "RightPanel"
+	right_panel.custom_minimum_size.x = RIGHT_PANEL_WIDTH
+	right_panel.size_flags_horizontal = Control.SHRINK_END
+
+	ui_root.add_child(left_panel)
+	ui_root.add_child(center_panel)
+	ui_root.add_child(right_panel)
+	
+	return ui_root
 

@@ -14,20 +14,9 @@ var btn_eliminar: Button
 var btn_bloquear: Button
 
 func _init():
-	# Hacemos que ocupe un espacio de panel lateral
-	custom_minimum_size = Vector2(280, 600)
-	
-	var margin = MarginContainer.new()
-	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
-	margin.add_theme_constant_override("margin_left", 10)
-	margin.add_theme_constant_override("margin_top", 20)
-	margin.add_theme_constant_override("margin_right", 10)
-	margin.add_theme_constant_override("margin_bottom", 20)
-	add_child(margin)
-	
 	var vbox = VBoxContainer.new()
 	vbox.add_theme_constant_override("separation", 25)
-	margin.add_child(vbox)
+	add_child(vbox)
 	
 	# 1. SECTOR DE TURNO (ARRIBA)
 	var turn_vbox = VBoxContainer.new()

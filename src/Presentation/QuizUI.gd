@@ -31,19 +31,9 @@ var call_attempts: int = 1
 var _current_question: Dictionary
 
 func _ready():
-	set_anchors_preset(Control.PRESET_FULL_RECT)
-	
-	var margin = MarginContainer.new()
-	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
-	margin.add_theme_constant_override("margin_left", 910) # A la DERECHA del tablero
-	margin.add_theme_constant_override("margin_top", 100)
-	margin.add_theme_constant_override("margin_right", 30) # Espacio pequeño al borde derecho
-	margin.add_theme_constant_override("margin_bottom", 30)
-	add_child(margin)
-
 	var main_vbox = VBoxContainer.new()
 	main_vbox.add_theme_constant_override("separation", 20)
-	margin.add_child(main_vbox)
+	add_child(main_vbox)
 	
 	# Timer Visual Label
 	time_label = Label.new()

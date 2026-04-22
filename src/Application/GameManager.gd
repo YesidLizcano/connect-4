@@ -11,6 +11,7 @@ var streak_bar: StreakBar
 
 signal game_over(winner_id)
 signal turn_changed(player)
+signal quiz_ui_created(quiz_instance)
 
 var start_ui_scene = preload("res://src/Presentation/StartUI.tscn")
 var canvas_layer: CanvasLayer
@@ -325,7 +326,7 @@ func _trigger_quiz(_player: Player):
 		board_view.is_paused = true
 	
 	var quiz_ui = QuizUI.new()
-	add_child(quiz_ui)
+	quiz_ui_created.emit(quiz_ui)
 	quiz_ui.setup(question, time_limit, _player.powerups)
 	quiz_ui.answer_selected.connect(on_quiz_completed)
 	quiz_ui.timeout_reached.connect(_on_quiz_timeout)
