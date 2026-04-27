@@ -2,6 +2,7 @@ class_name StartUI
 extends Control
 
 signal start_game(name1: String, name2: String)
+signal back_requested() # Nueva señal para volver
 
 var name1_input: LineEdit
 var name2_input: LineEdit
@@ -86,6 +87,28 @@ func _ready():
 	start_button.position = Vector2(500, 600)
 	start_button.size = Vector2(200, 60)
 	start_button.pressed.connect(_on_start_pressed)
+	
+	# 6. Botón Volver (Esquina superior izquierda)
+	var back_button = Button.new()
+	back_button.text = "⬅ VOLVER"
+	back_button.add_theme_font_size_override("font_size", 20)
+	
+	var back_style = StyleBoxFlat.new()
+	back_style.bg_color = Color(0.1, 0.1, 0.1, 0.5) # Gris oscuro casi transparente
+	back_style.corner_radius_top_left = 5
+	back_style.corner_radius_top_right = 5
+	back_style.corner_radius_bottom_left = 5
+	back_style.corner_radius_bottom_right = 5
+	back_button.add_theme_stylebox_override("normal", back_style)
+	
+	var back_hover = back_style.duplicate()
+	back_hover.bg_color = Color(0.8, 0.2, 0.2, 0.6) # Se pone rojizo al pasar el mouse
+	back_button.add_theme_stylebox_override("hover", back_hover)
+	
+	add_child(back_button)
+	back_button.position = Vector2(30, 30)
+	back_button.size = Vector2(120, 40)
+	back_button.pressed.connect(func(): back_requested.emit(); queue_free())
 	
 	name1_input.grab_focus()
 

@@ -7,11 +7,12 @@ var current_player: Player
 
 var quiz_service: QuizService
 var board_view: BoardView2D
-var streak_bar: StreakBar
+var streak_bars: Array[StreakBar] = []
 
 signal game_over(winner_id)
-signal turn_changed(player)
+signal turn_changed(player, color)
 signal quiz_ui_created(quiz_instance)
+signal game_cancelled() # Señal para cuando el usuario se arrepiente de empezar
 
 var start_ui_scene = preload("res://src/Presentation/StartUI.tscn")
 var canvas_layer: CanvasLayer
@@ -24,6 +25,27 @@ var pending_action: String = ""
 var blocked_column: int = -1
 var blocked_by_player: int = -1
 var difficulty_mode: String = "mixed" # mixed, easy, medium, hard
+var visual_theme: String = "arcane" # Tema por defecto
+var current_topic_path: String = "res://quiz_questions.json" # Tema por defecto
+
+func get_player_color(player_id: int) -> Color:
+	match visual_theme:
+		"stellar":
+			return Color("#0033cc") if player_id == 1 else Color("#9900ff") # Zafiro y Amatista
+		"emerald":
+			return Color("#00ff66") if player_id == 1 else Color("#ff3300") # Jade y Fuego
+		"arcane", _:
+			return Color("#cc0022") if player_id == 1 else Color("#ffb700") # Rubí y Ámbar (Default)
+
+	var current_topic_path = "" # Variable para saber el tema actual
+
+func set_visual_theme(theme_id: String):
+	visual_theme = theme_id
+	print("Tema visual cambiado a: ", theme_id)
+
+func set_topic(path: String):
+	current_topic_path = path
+	print("Banco de preguntas cambiado a: ", path)
 
 func _ready():
 	print("¡GameManager se inicializo correctamente!")
@@ -57,6 +79,7 @@ func _show_start_ui():
 	var start_ui_instance = start_ui_script.new()
 	canvas_layer.add_child(start_ui_instance)
 	start_ui_instance.start_game.connect(_on_start_game)
+	start_ui_instance.back_requested.connect(func(): game_cancelled.emit())
 
 func _on_start_game(name1: String, name2: String):
 	print("recibiendo nombres")
@@ -64,12 +87,25 @@ func _on_start_game(name1: String, name2: String):
 	player2 = Player.new(2, name2)
 	current_player = player1
 	
-	# Emitimos que cambió el turno para actualizar la UI desde el inicio
-	turn_changed.emit(current_player)
+	# --- Lógica de activación de Superpoderes ---
+	var powerups_are_on = (current_topic_path == "res://quiz_questions.json")
 	
-	# Despausar el tablero AHORA que el juego empezó
+	# Enviamos los nombres y el estado de los poderes a las barras de racha
+	if streak_bars.size() > 0:
+		for bar in streak_bars:
+			if bar.has_method("set_powerups_enabled"):
+				bar.set_powerups_enabled(powerups_are_on)
+			if bar.has_method("setup_players"):
+				var c1 = get_player_color(1)
+				var c2 = get_player_color(2)
+				bar.setup_players(player1.player_name, player2.player_name, c1, c2)
+	
+	# Emitimos que cambió el turno para actualizar la UI desde el inicio
+	turn_changed.emit(current_player, get_player_color(current_player.id))
+	
+	# Despausar el tablero de forma segura (para evitar clics residuales del botón "A JUGAR")
 	if board_view:
-		board_view.is_paused = false
+		board_view.set_deferred("is_paused", false)
 		
 	print("Game started with players: ", player1.player_name, " and ", player2.player_name)
 
@@ -78,18 +114,24 @@ func connect_board_view(view: BoardView2D):
 	board_view.column_selected.connect(play_turn)
 
 func connect_streak_bar(bar: StreakBar):
-	streak_bar = bar
-	streak_bar.superpower_selected.connect(_on_superpower_selected)
+	if not streak_bars.has(bar):
+		streak_bars.append(bar)
+		bar.superpower_selected.connect(_on_superpower_selected)
 
 func reset_game():
 	board.reset() # CAMBIÉ ESTO PARA NO RE-CREAR EL TABLERO, SINO VACIAR EL EXISTENTE
-	player1.power_points = 0
-	player2.power_points = 0
-	player1.chips_placed = 0
-	player2.chips_placed = 0
+	
+	if player1:
+		player1.power_points = 0
+		player1.chips_placed = 0
+	if player2:
+		player2.power_points = 0
+		player2.chips_placed = 0
+		
 	extra_turn_active = false
 	is_powerup_phase = false
 	pending_action = ""
+	pending_column = -1
 	blocked_column = -1
 	blocked_by_player = -1
 	current_player = player1
@@ -102,12 +144,15 @@ func reset_game():
 		board_view.clear_blocked_column()
 		board_view.is_paused = false
 		
-	if streak_bar:
-		streak_bar.update_points(1, 0)
-		streak_bar.update_points(2, 0)
-		streak_bar.update_powerups_state(false)
-		
-	turn_changed.emit(current_player)
+	if streak_bars.size() > 0:
+		for bar in streak_bars:
+			bar.update_points(1, 0)
+			bar.update_points(2, 0)
+			bar.update_powerups_state(false)
+	
+	# Solo emitimos la señal si el juego se había iniciado y hay jugadores
+	if current_player:
+		turn_changed.emit(current_player, get_player_color(current_player.id))
 	print("Game reset.")
 
 func _on_game_over(winner_id: int):
@@ -171,9 +216,10 @@ func play_turn(column: int):
 	if current_player.power_points >= 6:
 		print("El jugador ignoró los superpoderes. Turno normal y pierde los puntos.")
 		current_player.power_points = 0
-		if streak_bar:
-			streak_bar.update_points(current_player.id, 0)
-			streak_bar.update_powerups_state(false)
+		if streak_bars.size() > 0:
+			for bar in streak_bars:
+				bar.update_points(current_player.id, 0)
+				bar.update_powerups_state(false)
 
 	print("GameManager recibió clic en la columna: ", column)
 	
@@ -194,14 +240,17 @@ func on_quiz_completed(correct: bool):
 		print(current_player.player_name, " ahora tiene ", current_player.chips_placed, " fichas. Nivel: ", current_player.get_difficulty_name())
 		
 		# Actualizar el texto del nivel en la UI inmediatamente
-		if streak_bar:
-			streak_bar.on_turn_changed(current_player)
+		if streak_bars.size() > 0:
+			var p_color = get_player_color(current_player.id)
+			for bar in streak_bars:
+				bar.on_turn_changed(current_player, p_color)
 		
 		# Agregar XP según la dificultad de la pregunta contestada
 		var trigger_ide = current_player.add_power_points(diff_level)
 		
-		if streak_bar:
-			streak_bar.update_points(current_player.id, current_player.power_points)
+		if streak_bars.size() > 0:
+			for bar in streak_bars:
+				bar.update_points(current_player.id, current_player.power_points)
 		
 		# Ya NO lanzamos superpoderes inmediatamente. Solo colocamos ficha y pasamos turno.
 		if trigger_ide:
@@ -212,9 +261,10 @@ func on_quiz_completed(correct: bool):
 		print("Incorrect! Turn lost. Nivel se mantiene en ", current_player.get_difficulty_name())
 		current_player.power_points = 0
 		current_player.inventory -= 1 # Se pierde la ficha del inventario
-		if streak_bar:
-			streak_bar.update_points(current_player.id, 0)
-			streak_bar.update_powerups_state(false)
+		if streak_bars.size() > 0:
+			for bar in streak_bars:
+				bar.update_points(current_player.id, 0)
+				bar.update_powerups_state(false)
 		_switch_turn()
 
 func _on_quiz_timeout():
@@ -230,26 +280,28 @@ func _switch_turn():
 		if board_view:
 			board_view.clear_blocked_column()
 			
-	turn_changed.emit(current_player)
+	turn_changed.emit(current_player, get_player_color(current_player.id))
 
 func _place_chip_in_board(column: int, auto_switch_turn: bool = true):
 	var row = board.place_chip(column, current_player.id)
 	if row != -1:
-		var color = Color.RED if current_player.id == 1 else Color.YELLOW
+		# Obtenemos el color dinámico según el tema
+		var color = get_player_color(current_player.id)
 		board_view.drop_chip_animation(column, row, color)
 		
 		var winner = board.check_winner()
 		if winner != 0:
 			if board_view:
 				board_view.is_paused = true
-			if streak_bar:
-				streak_bar.update_powerups_state(false)
+			if streak_bars.size() > 0:
+				for bar in streak_bars:
+					bar.update_powerups_state(false)
 			game_over.emit(winner)
 		else:
 			if auto_switch_turn:
 				if extra_turn_active:
 					extra_turn_active = false
-					turn_changed.emit(current_player)
+					turn_changed.emit(current_player, get_player_color(current_player.id))
 				else:
 					_switch_turn()
 
@@ -263,8 +315,9 @@ func _trigger_ide_challenge():
 	if board_view:
 		board_view.hide()
 		board_view.is_paused = true
-	if streak_bar:
-		streak_bar.hide()
+	if streak_bars.size() > 0:
+		for bar in streak_bars:
+			bar.hide()
 	
 	var challenge = quiz_service.get_ide_challenge()
 	
@@ -284,20 +337,22 @@ func _on_ide_completed(success: bool):
 	if board_view:
 		board_view.show()
 		board_view.is_paused = false
-	if streak_bar:
-		streak_bar.show()
+	if streak_bars.size() > 0:
+		for bar in streak_bars:
+			bar.show()
 		
 	current_player.power_points = 0 # Siempre se resetea la XP al intentar el IDE
-	if streak_bar:
-		streak_bar.update_points(current_player.id, 0)
-		streak_bar.update_powerups_state(false)
+	if streak_bars.size() > 0:
+		for bar in streak_bars:
+			bar.update_points(current_player.id, 0)
+			bar.update_powerups_state(false)
 		
 	if success:
 		print("¡Reto superado! " + current_player.player_name + " ejecuta el poder: " + selected_superpower)
 		if selected_superpower == "doble":
 			extra_turn_active = true
 			print("¡Jugador tiene turno extra por superar el IDE!")
-			turn_changed.emit(current_player)
+			turn_changed.emit(current_player, get_player_color(current_player.id))
 		elif selected_superpower == "eliminar":
 			pending_action = "eliminar"
 			print("Haz clic en una columna para eliminar la ficha superior.")

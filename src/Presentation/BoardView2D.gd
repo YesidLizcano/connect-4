@@ -37,6 +37,35 @@ class Chip extends Node2D:
 		draw_arc(Vector2.ZERO, radius, 0, TAU, 32, Color(1, 1, 1, 0.2), 1.5, true)
 
 func _draw() -> void:
+	# Obtenemos el tema actual del GameManager si existe
+	var theme = "arcane"
+	var gm = get_node_or_null("/root/main/GameManager") # Asumiendo la jerarquía usual
+	if gm:
+		theme = gm.visual_theme
+		
+	# Colores base del cristal según el tema
+	var hole_color = Color(0, 0, 0, 0.15)
+	var border_color = Color(1, 1, 1, 0.1)
+	
+	match theme:
+		"stellar":
+			hole_color = Color("#000a29", 0.2) # Azul oscuro
+			border_color = Color("#00ffff", 0.15) # Brillo cian
+		"emerald":
+			hole_color = Color("#001a0a", 0.2) # Verde muy oscuro
+			border_color = Color("#66ff99", 0.15) # Brillo lima
+		"arcane", _:
+			hole_color = Color("#1a0a00", 0.15) # Marrón/Cobrizo muy sutil
+			border_color = Color("#ffddaa", 0.1) # Brillo cálido
+			
+	# --- DIBUJAR EL TABLERO (LOS ORIFICIOS) ---
+	for col in range(COLUMNS):
+		for row in range(ROWS):
+			var center = Vector2(col * CELL_SIZE_X + CELL_SIZE_X / 2, row * CELL_SIZE_Y + CELL_SIZE_Y / 2)
+			draw_circle(center, 37.0, hole_color) # Relleno transparente temático
+			draw_arc(center, 37.0, 0, TAU, 32, border_color, 2.0, true) # Borde con brillo temático
+	# ---------------------------------------------
+	
 	if blocked_column != -1:
 		var rect_pos = Vector2(blocked_column * CELL_SIZE_X, 0)
 		var rect_size = Vector2(CELL_SIZE_X, ROWS * CELL_SIZE_Y)
@@ -45,7 +74,8 @@ func _draw() -> void:
 		draw_line(rect_pos + Vector2(CELL_SIZE_X, 0), rect_pos + Vector2(CELL_SIZE_X, ROWS * CELL_SIZE_Y), Color.RED, 1.0)
 
 func _ready():
-	position = Vector2(OFFSET_X, OFFSET_Y) 
+	# La posición la maneja ahora el CenterContainer de Flexbox en main.gd
+	pass
 
 func drop_chip_animation(column: int, target_row: int, player_color: Color) -> void:
 	var chip = Chip.new(player_color)
@@ -91,3 +121,6 @@ func remove_top_chip_visual(column: int) -> void:
 func apply_theme(_name): queue_redraw()
 func set_blocked_column(col): blocked_column = col; queue_redraw()
 func clear_blocked_column(): blocked_column = -1; queue_redraw()
+
+func get_board_size() -> Vector2:
+	return Vector2(COLUMNS * CELL_SIZE_X, ROWS * CELL_SIZE_Y)

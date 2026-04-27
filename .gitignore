@@ -1,3 +1,21 @@
-# Godot 4+ specific ignores
+# Godot-specific ignores
 .godot/
-/android/
+*.translation
+*.node
+*.gen.cpp
+*.gen.h
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+*.exp
+*.lib
+*.pdb
+*.ilk
+
+# System ignores
+.DS_Store
+Thumbs.db

@@ -1,5 +1,5 @@
 class_name QuizUI
-extends Control
+extends MarginContainer
 
 signal answer_selected(is_correct: bool)
 signal timeout_reached()
@@ -23,45 +23,107 @@ var is_calling: bool = false
 var paused_time: float = 0.0
 var call_time_bonus: float = 0.0
 
-var call_actions_hbox: HBoxContainer
+var call_actions_hbox: VBoxContainer
 var btn_answer: Button
 var btn_decline: Button
 var call_attempts: int = 1
 
 var _current_question: Dictionary
 
+func _style_button(btn: Button):
+	btn.add_theme_font_size_override("font_size", 18)
+	btn.add_theme_color_override("font_color", Color("#FFFFFF")) # Texto blanco puro
+	
+	# Estilo Glassmorphism
+	var style = StyleBoxFlat.new()
+	style.bg_color = Color("#52D3D8")
+	style.bg_color.a = 100.0 / 255.0 # Transparencia Glass
+	style.border_width_left = 2
+	style.border_width_right = 2
+	style.border_width_top = 2
+	style.border_width_bottom = 2
+	style.border_color = Color("#B9EDDD")
+	style.corner_radius_top_left = 12
+	style.corner_radius_top_right = 12
+	style.corner_radius_bottom_left = 12
+	style.corner_radius_bottom_right = 12
+	style.expand_margin_left = 3
+	style.expand_margin_right = 3
+	style.expand_margin_top = 3
+	style.expand_margin_bottom = 3 # Glow effect
+	btn.add_theme_stylebox_override("normal", style)
+	
+	# Variante más brillante para el hover
+	var style_hover = style.duplicate()
+	style_hover.bg_color.a = 150.0 / 255.0
+	btn.add_theme_stylebox_override("hover", style_hover)
+	
+	# Variante hundida para el click
+	var style_pressed = style.duplicate()
+	style_pressed.bg_color.a = 200.0 / 255.0
+	style_pressed.expand_margin_left = 1
+	style_pressed.expand_margin_right = 1
+	style_pressed.expand_margin_top = 1
+	style_pressed.expand_margin_bottom = 1 # Se hunde el glow
+	btn.add_theme_stylebox_override("pressed", style_pressed)
+	
+	# Variante opaca para el disabled
+	var style_disabled = style.duplicate()
+	style_disabled.bg_color = Color(0.5, 0.5, 0.5, 0.2)
+	style_disabled.border_color = Color(0.7, 0.7, 0.7, 0.3)
+	btn.add_theme_stylebox_override("disabled", style_disabled)
+
 func _ready():
+	# Hacemos que el QuizUI se expanda para llenar el panel horizontalmente
+	self.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	self.size_flags_vertical = 0 # DEJA QUE SU PADRE LO CENTRE
+	
+	# Agregamos márgenes internos para simetría con el panel izquierdo
+	add_theme_constant_override("margin_left", 30)
+	add_theme_constant_override("margin_right", 30)
+	add_theme_constant_override("margin_top", 20)
+	add_theme_constant_override("margin_bottom", 20)
+	
 	var main_vbox = VBoxContainer.new()
 	main_vbox.add_theme_constant_override("separation", 20)
 	add_child(main_vbox)
 	
 	# Timer Visual Label
+	var shadow_color = Color("#000000")
+	var shadow_offset = Vector2(2, 2)
+	
 	time_label = Label.new()
 	time_label.add_theme_font_size_override("font_size", 30)
 	time_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	time_label.modulate = Color(1, 0.5, 0) # Naranja
+	time_label.add_theme_color_override("font_color", Color("#FF9F29")) # Naranja pedido
+	time_label.add_theme_color_override("font_shadow_color", shadow_color)
+	time_label.add_theme_constant_override("shadow_offset_x", shadow_offset.x)
+	time_label.add_theme_constant_override("shadow_offset_y", shadow_offset.y)
 	main_vbox.add_child(time_label)
 	
-	# Powerups HBox
-	var powerups_hbox = HBoxContainer.new()
-	powerups_hbox.alignment = BoxContainer.ALIGNMENT_CENTER
-	powerups_hbox.add_theme_constant_override("separation", 10)
-	main_vbox.add_child(powerups_hbox)
+	# Powerups VBox (Apilados para que no ensanchen el panel)
+	var powerups_container = VBoxContainer.new()
+	powerups_container.alignment = BoxContainer.ALIGNMENT_CENTER
+	powerups_container.add_theme_constant_override("separation", 10)
+	main_vbox.add_child(powerups_container)
 
 	btn_change = Button.new()
 	btn_change.text = "🔄 Cambiar Pregunta"
+	_style_button(btn_change)
 	btn_change.pressed.connect(func(): change_question_requested.emit())
-	powerups_hbox.add_child(btn_change)
+	powerups_container.add_child(btn_change)
 
 	btn_fifty = Button.new()
 	btn_fifty.text = "⚖️ 50:50"
+	_style_button(btn_fifty)
 	btn_fifty.pressed.connect(func(): fifty_fifty_requested.emit())
-	powerups_hbox.add_child(btn_fifty)
+	powerups_container.add_child(btn_fifty)
 
 	btn_call = Button.new()
 	btn_call.text = "📞 Llamar Amigo"
+	_style_button(btn_call)
 	btn_call.pressed.connect(func(): call_friend_requested.emit())
-	powerups_hbox.add_child(btn_call)
+	powerups_container.add_child(btn_call)
 	
 	# Call Status Label
 	call_status_label = Label.new()
@@ -69,22 +131,22 @@ func _ready():
 	call_status_label.modulate = Color.GREEN
 	main_vbox.add_child(call_status_label)
 	
-	# Call Actions HBox (Answer / Decline)
-	call_actions_hbox = HBoxContainer.new()
+	# Call Actions VBox (Answer / Decline) - Apilados para no ensanchar
+	call_actions_hbox = VBoxContainer.new()
 	call_actions_hbox.alignment = BoxContainer.ALIGNMENT_CENTER
-	call_actions_hbox.add_theme_constant_override("separation", 20)
+	call_actions_hbox.add_theme_constant_override("separation", 10)
 	call_actions_hbox.hide()
 	main_vbox.add_child(call_actions_hbox)
 	
 	btn_answer = Button.new()
 	btn_answer.text = "✅ Contestar"
-	btn_answer.modulate = Color.GREEN
+	btn_answer.modulate = Color("#50c878") # Verde esmeralda
 	btn_answer.pressed.connect(_on_answer_pressed)
 	call_actions_hbox.add_child(btn_answer)
 	
 	btn_decline = Button.new()
 	btn_decline.text = "❌ No Contestar"
-	btn_decline.modulate = Color.RED
+	btn_decline.modulate = Color("#cc0022") # Rojo rubí
 	btn_decline.pressed.connect(_on_decline_pressed)
 	call_actions_hbox.add_child(btn_decline)
 	
@@ -96,20 +158,19 @@ func _ready():
 	
 	question_label = Label.new()
 	question_label.add_theme_font_size_override("font_size", 20)
-	question_label.autowrap_mode = TextServer.AUTOWRAP_WORD
-	question_label.custom_minimum_size = Vector2(200, 0)
+	question_label.add_theme_color_override("font_color", Color("#002B5B")) # Azul oscuro pedido
+	question_label.add_theme_color_override("font_shadow_color", Color("#000000"))
+	question_label.add_theme_constant_override("shadow_offset_x", 2)
+	question_label.add_theme_constant_override("shadow_offset_y", 2)
+	question_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	question_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	question_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	main_vbox.add_child(question_label)
-	
-	var scroll = ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.custom_minimum_size = Vector2(0, 200) # Un espacio mínimo para las opciones
-	main_vbox.add_child(scroll)
 	
 	options_container = VBoxContainer.new()
 	options_container.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	options_container.add_theme_constant_override("separation", 10)
-	scroll.add_child(options_container)
+	main_vbox.add_child(options_container) # Se agrega directo al VBox principal, sin Scroll
 	
 	# Godot Timer Node
 	quiz_timer = Timer.new()
@@ -128,9 +189,9 @@ func _process(_delta):
 		
 		# Cambiar color si queda poco tiempo (ej: menos de 5s)
 		if time_left <= 5:
-			time_label.modulate = Color.RED
+			time_label.add_theme_color_override("font_color", Color("#cc0022")) # Rojo
 		else:
-			time_label.modulate = Color(1, 0.5, 0)
+			time_label.add_theme_color_override("font_color", Color("#FF9F29")) # Naranja pedido
 
 # Setup the UI with a question dictionary from QuizService, time limit, and available powerups
 func setup(question: Dictionary, time_limit: int, available_powerups: Dictionary):
@@ -157,6 +218,9 @@ func update_question(new_question: Dictionary, time_limit: int):
 		for i in range(new_question["options"].size()):
 			var button = Button.new()
 			button.text = new_question["options"][i]
+			button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART # Que los botones también bajen de línea
+			button.custom_minimum_size = Vector2(100, 50) # Altura mínima para que el texto respire
+			_style_button(button)
 			button.pressed.connect(_on_option_pressed.bind(i))
 			options_container.add_child(button)
 
