@@ -8,6 +8,7 @@ const RIGHT_PANEL_WIDTH = 300
 @onready var board_view = get_node_or_null("BoardView2D")
 
 var main_menu
+var bgm_player: AudioStreamPlayer
 
 func _ready():
 	print("--- MAIN START ---")
@@ -68,6 +69,7 @@ func _ready():
 	# --- Conexiones del Juego ---
 	game_manager.connect_board_view(board_view)
 	game_manager.game_cancelled.connect(_on_return_to_menu)
+	game_manager.actual_game_started.connect(_on_actual_game_started)
 	
 	var hud_layer = CanvasLayer.new()
 	hud_layer.hide() 
@@ -114,6 +116,16 @@ func _ready():
 	var repo = QuestionRepo.new()
 	var path = "res://quiz_questions.json"
 	game_manager.quiz_service = QuizService.new(repo, path)
+	
+	# --- Música de Fondo ---
+	bgm_player = AudioStreamPlayer.new()
+	bgm_player.stream = load("res://assets/In Motion Trent Reznor and Atticus Ross The Social Network.mp3")
+	bgm_player.volume_db = -10.0 # Bajar un poco el volumen para que no tape los efectos
+	# Habilitamos el loop de la canción programáticamente en caso de que no esté seteado en el editor
+	if bgm_player.stream is AudioStreamMP3:
+		bgm_player.stream.loop = true
+	add_child(bgm_player)
+	
 	print("--- MAIN READY ---")
 
 func _on_quiz_ui_created(quiz_instance: QuizUI):
@@ -124,7 +136,8 @@ func _on_quiz_ui_created(quiz_instance: QuizUI):
 			for child in right_vbox.get_children():
 				child.queue_free()
 			
-			right_vbox.add_child(quiz_instance)
+			if quiz_instance:
+				right_vbox.add_child(quiz_instance)
 
 func _on_topic_changed(new_path: String):
 	if game_manager and game_manager.quiz_service:
@@ -157,6 +170,10 @@ func _on_start_requested():
 			
 	game_manager.start_new_game()
 
+func _on_actual_game_started():
+	if bgm_player and not bgm_player.playing:
+		bgm_player.play()
+
 func _on_return_to_menu():
 	print("Volviendo al menú principal (Nueva Partida)...")
 	
@@ -178,6 +195,10 @@ func _on_return_to_menu():
 	if game_manager.canvas_layer:
 		for child in game_manager.canvas_layer.get_children():
 			child.queue_free() # Matamos la StartUI (pantalla de nombres)
+			
+	# Detener la música si volvemos al menú
+	if bgm_player and bgm_player.playing:
+		bgm_player.stop()
 	
 	# 3. Volvemos a instanciar el MainMenu original
 	var menu_layer = get_node_or_null("MenuLayer")
@@ -206,6 +227,10 @@ func _on_return_to_menu():
 		var game_bg = bg_layer.get_child(0)
 		if game_bg:
 			game_bg.hide() # Ocultamos el fondo del juego para que se vea el del MainMenu
+			
+	# Detener la música si volvemos al menú
+	if bgm_player and bgm_player.playing:
+		bgm_player.stop()
 
 func _create_ui_containers():
 	var ui_root = HBoxContainer.new()

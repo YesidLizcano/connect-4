@@ -121,8 +121,8 @@ func _init():
 	var power_title = Label.new()
 	power_title.text = "SUPERPODERES"
 	power_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	power_title.add_theme_color_override("font_color", Color("#002B5B"))
-	power_title.add_theme_color_override("font_shadow_color", shadow_color)
+	power_title.add_theme_color_override("font_color", Color("#FFFFFF")) # Blanco puro para alto contraste
+	power_title.add_theme_color_override("font_shadow_color", Color("#000000", 0.8))
 	power_title.add_theme_constant_override("shadow_offset_x", shadow_offset.x)
 	power_title.add_theme_constant_override("shadow_offset_y", shadow_offset.y)
 	powers_vbox.add_child(power_title)

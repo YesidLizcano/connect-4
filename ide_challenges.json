@@ -90,5 +90,99 @@
       "time_limit": 10,
       "hint": "El asterisco (*) es el operador de multiplicación en programación."
     }
+  ],
+  "medium_challenges": [
+    {
+      "id": 11,
+      "title": "Bucle For (Iteración)",
+      "instructions": "Corrige el bucle for para iterar del 0 al 4 usando range.",
+      "initial_code": "for i in range(1, 4):\n    print(i)",
+      "correct_code": "for i in range(5):\n    print(i)",
+      "time_limit": 20,
+      "hint": "range(5) genera números del 0 al 4."
+    },
+    {
+      "id": 12,
+      "title": "List Comprehension",
+      "instructions": "Genera una lista de cuadrados para los números del 0 al 3 usando list comprehension.",
+      "initial_code": "sq = [x*x for x range(4)]",
+      "correct_code": "sq = [x*x for x in range(4)]",
+      "time_limit": 20,
+      "hint": "Falta la palabra 'in' en la sintaxis de iteración."
+    },
+    {
+      "id": 13,
+      "title": "Diccionarios",
+      "instructions": "Asigna el valor 25 a la clave 'edad' en el diccionario.",
+      "initial_code": "datos = {'nombre': 'Ana'}\ndatos.edad = 25",
+      "correct_code": "datos = {'nombre': 'Ana'}\ndatos['edad'] = 25",
+      "time_limit": 20,
+      "hint": "En Python, los valores de diccionarios se asignan usando corchetes [] y la clave."
+    },
+    {
+      "id": 14,
+      "title": "Manejo de Excepciones",
+      "instructions": "Completa el bloque try-except para capturar cualquier error genérico.",
+      "initial_code": "try:\n    x = 1/0\ncatch Exception:\n    print('Error')",
+      "correct_code": "try:\n    x = 1/0\nexcept Exception:\n    print('Error')",
+      "time_limit": 20,
+      "hint": "Python usa la palabra reservada 'except', no 'catch'."
+    },
+    {
+      "id": 15,
+      "title": "Definición de Función",
+      "instructions": "Define una función llamada 'saludar' que retorne 'Hola'.",
+      "initial_code": "function saludar():\n    return 'Hola'",
+      "correct_code": "def saludar():\n    return 'Hola'",
+      "time_limit": 20,
+      "hint": "En Python las funciones se definen con 'def'."
+    }
+  ],
+  "power_challenges": [
+    {
+      "id": 16,
+      "title": "Clases y Objetos",
+      "instructions": "Corrige la declaración del método constructor en la clase Persona.",
+      "initial_code": "class Persona:\n    def constructor(self, nombre):\n        self.nombre = nombre",
+      "correct_code": "class Persona:\n    def __init__(self, nombre):\n        self.nombre = nombre",
+      "time_limit": 30,
+      "hint": "El constructor de una clase en Python siempre se llama __init__."
+    },
+    {
+      "id": 17,
+      "title": "Decoradores",
+      "instructions": "Aplica el decorador @staticmethod al método 'saludar' en la clase Util.",
+      "initial_code": "class Util:\n    def saludar():\n        return 'Hola'\n\nUtil.saludar()",
+      "correct_code": "class Util:\n    @staticmethod\n    def saludar():\n        return 'Hola'\n\nUtil.saludar()",
+      "time_limit": 30,
+      "hint": "Un método que no usa 'self' debería ser estático. Usa @staticmethod encima de 'def'."
+    },
+    {
+      "id": 18,
+      "title": "Funciones Lambda",
+      "instructions": "Escribe una función lambda que multiplique un número por 10 y asígnala a la variable 'mult10'.",
+      "initial_code": "mult10 = def(x): x * 10",
+      "correct_code": "mult10 = lambda x: x * 10",
+      "time_limit": 20,
+      "hint": "Usa la palabra 'lambda' seguida del argumento, dos puntos, y la expresión."
+    },
+    {
+      "id": 19,
+      "title": "Aserciones",
+      "instructions": "Escribe una aserción (assert) para garantizar que la variable 'estado' sea True.",
+      "initial_code": "estado = True\nverify estado == True",
+      "correct_code": "estado = True\nassert estado == True",
+      "time_limit": 20,
+      "hint": "En Python, la palabra reservada para aserciones es 'assert'."
+    },
+    {
+      "id": 20,
+      "title": "Herencia de Clases",
+      "instructions": "Haz que la clase 'Perro' herede de la clase 'Animal'.",
+      "initial_code": "class Animal:\n    pass\n\nclass Perro inherits Animal:\n    pass",
+      "correct_code": "class Animal:\n    pass\n\nclass Perro(Animal):\n    pass",
+      "time_limit": 30,
+      "hint": "Para heredar en Python se pasan las clases padre entre paréntesis: ClaseHija(ClasePadre)."
+    }
   ]
 }

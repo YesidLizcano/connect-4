@@ -26,6 +26,7 @@ var call_time_bonus: float = 0.0
 var call_actions_hbox: VBoxContainer
 var btn_answer: Button
 var btn_decline: Button
+var btn_end_call: Button
 var call_attempts: int = 1
 
 var _current_question: Dictionary
@@ -128,7 +129,10 @@ func _ready():
 	# Call Status Label
 	call_status_label = Label.new()
 	call_status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	call_status_label.modulate = Color.GREEN
+	call_status_label.add_theme_color_override("font_color", Color("#50C878")) # Verde claro legible (Esmeralda)
+	call_status_label.add_theme_color_override("font_shadow_color", Color("#000000", 0.8))
+	call_status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	call_status_label.custom_minimum_size = Vector2(150, 0) # Forzar que se envuelva el texto en lugar de expandir el panel
 	main_vbox.add_child(call_status_label)
 	
 	# Call Actions VBox (Answer / Decline) - Apilados para no ensanchar
@@ -150,6 +154,13 @@ func _ready():
 	btn_decline.pressed.connect(_on_decline_pressed)
 	call_actions_hbox.add_child(btn_decline)
 	
+	btn_end_call = Button.new()
+	btn_end_call.text = "⏹️ Terminar Llamada"
+	btn_end_call.modulate = Color("#ffaa00")
+	btn_end_call.pressed.connect(_on_end_call_pressed)
+	btn_end_call.hide()
+	main_vbox.add_child(btn_end_call)
+	
 	# Call Timer Node
 	call_timer = Timer.new()
 	call_timer.one_shot = true
@@ -158,7 +169,7 @@ func _ready():
 	
 	question_label = Label.new()
 	question_label.add_theme_font_size_override("font_size", 20)
-	question_label.add_theme_color_override("font_color", Color("#002B5B")) # Azul oscuro pedido
+	question_label.add_theme_color_override("font_color", Color("#FFFFFF")) # Blanco puro para alto contraste
 	question_label.add_theme_color_override("font_shadow_color", Color("#000000"))
 	question_label.add_theme_constant_override("shadow_offset_x", 2)
 	question_label.add_theme_constant_override("shadow_offset_y", 2)
@@ -182,7 +193,7 @@ func _process(_delta):
 	if is_calling:
 		var call_time = ceil(call_timer.time_left)
 		time_label.text = "Consulta: " + str(call_time) + "s"
-		time_label.modulate = Color.GREEN
+		time_label.add_theme_color_override("font_color", Color("#50C878")) # Verde claro legible (Esmeralda)
 	elif not quiz_timer.is_stopped():
 		var time_left = ceil(quiz_timer.time_left)
 		time_label.text = "Tiempo: " + str(time_left) + "s"
@@ -252,17 +263,26 @@ func start_call_friend(time_bonus: float):
 	btn_change.disabled = true
 	btn_fifty.disabled = true
 	
+	btn_change.hide()
+	btn_fifty.hide()
+	btn_call.hide()
+	
 	for child in options_container.get_children():
 		child.disabled = true
-		
+	
 	call_attempts = 1
 	call_status_label.text = "¿El otro jugador contesta la llamada? (Intento 1)"
 	call_actions_hbox.show()
 
 func _on_answer_pressed():
 	call_actions_hbox.hide()
+	btn_end_call.show()
 	call_status_label.text = "¡Conectado! El amigo está analizando la pregunta..."
 	call_timer.start(30.0)
+
+func _on_end_call_pressed():
+	call_timer.stop()
+	_on_call_timeout()
 
 func _on_decline_pressed():
 	if call_attempts == 1:
@@ -277,6 +297,11 @@ func _on_decline_pressed():
 func _fail_call():
 	is_calling = false
 	call_status_label.text = ""
+	
+	btn_change.show()
+	btn_fifty.show()
+	btn_call.show()
+	
 	# Re-enable valid options
 	for child in options_container.get_children():
 		if "Eliminada" not in child.text:
@@ -285,7 +310,12 @@ func _fail_call():
 
 func _on_call_timeout():
 	is_calling = false
+	btn_end_call.hide()
 	call_status_label.text = "Llamada finalizada. +" + str(snapped(call_time_bonus, 0.1)) + "s de bono."
+	
+	btn_change.show()
+	btn_fifty.show()
+	btn_call.show()
 	
 	# Re-enable valid options
 	for child in options_container.get_children():

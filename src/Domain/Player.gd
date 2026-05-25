@@ -28,6 +28,10 @@ func add_power_points(difficulty: String) -> bool:
 	elif difficulty == "hard":
 		power_points += 3
 		
+	# Cap the power points at 6 max
+	if power_points > 6:
+		power_points = 6
+		
 	return power_points >= 6
 
 func get_difficulty_level() -> String:

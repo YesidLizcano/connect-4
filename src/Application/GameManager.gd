@@ -13,6 +13,7 @@ signal game_over(winner_id)
 signal turn_changed(player, color)
 signal quiz_ui_created(quiz_instance)
 signal game_cancelled() # Señal para cuando el usuario se arrepiente de empezar
+signal actual_game_started() # Se dispara cuando los jugadores dan a ¡A JUGAR!
 
 var start_ui_scene = preload("res://src/Presentation/StartUI.tscn")
 var canvas_layer: CanvasLayer
@@ -107,6 +108,8 @@ func _on_start_game(name1: String, name2: String):
 	if board_view:
 		board_view.set_deferred("is_paused", false)
 		
+	actual_game_started.emit()
+		
 	print("Game started with players: ", player1.player_name, " and ", player2.player_name)
 
 func connect_board_view(view: BoardView2D):
@@ -144,6 +147,12 @@ func reset_game():
 		board_view.clear_blocked_column()
 		board_view.is_paused = false
 		
+	# FORZAR limpieza de cualquier UI de retos restante (Quiz/IDE)
+	quiz_ui_created.emit(null)
+	if canvas_layer:
+		for child in canvas_layer.get_children():
+			child.queue_free()
+			
 	if streak_bars.size() > 0:
 		for bar in streak_bars:
 			bar.update_points(1, 0)
@@ -157,9 +166,13 @@ func reset_game():
 
 func _on_game_over(winner_id: int):
 	var result_ui = ResultUI.new()
-	# Assuming GameManager is part of a scene that can display Control nodes
-	# For now, adding it as a child.
-	add_child(result_ui)
+	
+	if not canvas_layer:
+		canvas_layer = CanvasLayer.new()
+		canvas_layer.layer = 100
+		add_child(canvas_layer)
+		
+	canvas_layer.add_child(result_ui)
 	
 	var winner_name = "Draw"
 	if winner_id == 1:
@@ -169,6 +182,7 @@ func _on_game_over(winner_id: int):
 	
 	result_ui.setup(winner_name)
 	result_ui.restart_requested.connect(reset_game)
+	result_ui.main_menu_requested.connect(func(): game_cancelled.emit())
 
 func play_turn(column: int):
 	# Si no se ha iniciado el juego (current_player es nulo), ignorar el clic
@@ -311,6 +325,13 @@ func _on_superpower_selected(power: String):
 		_trigger_ide_challenge()
 
 func _trigger_ide_challenge():
+	var challenge = quiz_service.get_ide_challenge()
+	
+	if challenge.is_empty():
+		print("¡No quedan retos! Obtienes el poder automáticamente.")
+		_on_ide_completed(true)
+		return
+	
 	# OCULTAMOS EL JUEGO PRINCIPAL PARA SIMULAR CAMBIO DE ESCENA
 	if board_view:
 		board_view.hide()
@@ -318,8 +339,6 @@ func _trigger_ide_challenge():
 	if streak_bars.size() > 0:
 		for bar in streak_bars:
 			bar.hide()
-	
-	var challenge = quiz_service.get_ide_challenge()
 	
 	var ide_ui = load("res://src/Presentation/IdeUI.gd").new() 
 	
@@ -393,6 +412,12 @@ func _trigger_quiz(_player: Player):
 		quiz_ui.disable_powerup("change_question")
 		
 		var new_q = quiz_service.get_random_question(difficulty)
+		if new_q.is_empty():
+			print("¡No hay más preguntas disponibles! Obtienes el pase libre.")
+			quiz_ui.answer_selected.emit(true)
+			quiz_ui.queue_free()
+			return
+		
 		# Se actualiza con la misma dificultad y se reinicia el tiempo límite original
 		quiz_ui.update_question(new_q, time_limit)
 	)

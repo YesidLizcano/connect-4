@@ -2,144 +2,484 @@
   "easy": [
     {
       "question": "¿Qué palabra clave se usa para definir una función en Python?",
-      "options": ["func", "def", "function", "lambda"],
+      "options": [
+        "func",
+        "def",
+        "function",
+        "lambda"
+      ],
       "correct_index": 1
     },
     {
       "question": "¿Cuál es el resultado de 2 + 2?",
-      "options": ["3", "4", "5", "6"],
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
       "correct_index": 1
     },
     {
       "question": "¿Qué función se usa para mostrar texto en pantalla en Python?",
-      "options": ["echo()", "print()", "write()", "display()"],
+      "options": [
+        "echo()",
+        "print()",
+        "write()",
+        "display()"
+      ],
       "correct_index": 1
     },
     {
       "question": "¿Cuál es el tipo de dato de \"Hola\" en Python?",
-      "options": ["int", "string", "float", "boolean"],
+      "options": [
+        "int",
+        "string",
+        "float",
+        "boolean"
+      ],
       "correct_index": 1
     },
     {
       "question": "¿Cuál operador se usa para multiplicar?",
-      "options": ["+", "*", "/", "%"],
+      "options": [
+        "+",
+        "*",
+        "/",
+        "%"
+      ],
       "correct_index": 1
     },
     {
       "question": "¿Qué estructura se usa para repetir código varias veces?",
-      "options": ["if", "loop", "for", "case"],
+      "options": [
+        "if",
+        "loop",
+        "for",
+        "case"
+      ],
       "correct_index": 2
     },
     {
       "question": "¿Cuál es una lista válida en Python?",
-      "options": ["(1,2,3)", "[1,2,3]", "{1,2,3}", "<1,2,3>"],
+      "options": [
+        "(1,2,3)",
+        "[1,2,3]",
+        "{1,2,3}",
+        "<1,2,3>"
+      ],
       "correct_index": 1
     },
     {
       "question": "¿Qué hace la función input()?",
-      "options": ["Imprime texto", "Recibe datos del usuario", "Borra datos", "Cierra el programa"],
+      "options": [
+        "Imprime texto",
+        "Recibe datos del usuario",
+        "Borra datos",
+        "Cierra el programa"
+      ],
       "correct_index": 1
     },
     {
       "question": "¿Qué resultado da print(3 + 5)?",
-      "options": ["8", "35", "15", "Error"],
+      "options": [
+        "8",
+        "35",
+        "15",
+        "Error"
+      ],
       "correct_index": 0
     },
     {
       "question": "¿Cómo se accede al primer elemento de una lista?",
-      "options": ["lista(0)", "lista[0]", "lista{0}", "lista<0>"],
+      "options": [
+        "lista(0)",
+        "lista[0]",
+        "lista{0}",
+        "lista<0>"
+      ],
       "correct_index": 1
     },
     {
       "question": "¿Qué valor representa verdadero en Python?",
-      "options": ["True", "Yes", "1", "On"],
+      "options": [
+        "True",
+        "Yes",
+        "1",
+        "On"
+      ],
       "correct_index": 0
     },
     {
       "question": "¿Qué hace len()?",
-      "options": ["Multiplica", "Cuenta elementos", "Divide", "Ordena"],
+      "options": [
+        "Multiplica",
+        "Cuenta elementos",
+        "Divide",
+        "Ordena"
+      ],
       "correct_index": 1
     },
     {
       "question": "¿Qué operador se usa para sumar?",
-      "options": ["+", "-", "*", "/"],
+      "options": [
+        "+",
+        "-",
+        "*",
+        "/"
+      ],
       "correct_index": 0
     },
     {
       "question": "¿Cuál es el resultado de print(10 - 3)?",
-      "options": ["7", "13", "3", "Error"],
+      "options": [
+        "7",
+        "13",
+        "3",
+        "Error"
+      ],
       "correct_index": 0
+    },
+    {
+      "question": "¿Qué símbolo se usa para iniciar un comentario de una sola línea en Python?",
+      "options": [
+        "#",
+        "//",
+        "/*",
+        "<!--"
+      ],
+      "correct_index": 0
+    },
+    {
+      "question": "¿Cuál es el operador lógico para 'Y' (AND) en muchos lenguajes como C o Java?",
+      "options": [
+        "||",
+        "&&",
+        "!",
+        "<>"
+      ],
+      "correct_index": 1
+    },
+    {
+      "question": "¿Qué palabra reservada se recomienda para declarar variables que cambian en JavaScript moderno?",
+      "options": [
+        "let",
+        "const",
+        "varx",
+        "def"
+      ],
+      "correct_index": 0
+    },
+    {
+      "question": "¿Qué tipo de dato representa verdadero o falso?",
+      "options": [
+        "String",
+        "Integer",
+        "Boolean",
+        "Float"
+      ],
+      "correct_index": 2
+    },
+    {
+      "question": "¿Qué lenguaje es conocido como el estándar para dar estilos a páginas web?",
+      "options": [
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "PHP"
+      ],
+      "correct_index": 2
+    },
+    {
+      "question": "¿Cuál es el índice del primer elemento en un arreglo/lista en la mayoría de lenguajes?",
+      "options": [
+        "1",
+        "0",
+        "-1",
+        "2"
+      ],
+      "correct_index": 1
+    },
+    {
+      "question": "¿Qué estructura de control se usa comúnmente para tomar decisiones?",
+      "options": [
+        "for",
+        "while",
+        "if",
+        "def"
+      ],
+      "correct_index": 2
+    },
+    {
+      "question": "¿Cuál de los siguientes NO es un lenguaje de programación?",
+      "options": [
+        "Python",
+        "Java",
+        "HTML",
+        "C++"
+      ],
+      "correct_index": 2
+    },
+    {
+      "question": "¿Cómo se llama el proceso de encontrar y corregir errores en el código?",
+      "options": [
+        "Compiling",
+        "Debugging",
+        "Executing",
+        "Running"
+      ],
+      "correct_index": 1
+    },
+    {
+      "question": "¿Qué comando de consola muestra el directorio actual en Linux?",
+      "options": [
+        "cd",
+        "pwd",
+        "ls",
+        "mkdir"
+      ],
+      "correct_index": 1
     }
   ],
   "medium": [
     {
       "question": "¿Cómo se llama el método para añadir un elemento a una lista?",
-      "options": ["add", "push", "append", "insert"],
+      "options": [
+        "add",
+        "push",
+        "append",
+        "insert"
+      ],
       "correct_index": 2
     },
     {
       "question": "¿Qué hace el operador == en Python?",
-      "options": ["Asignar valor", "Comparar igualdad", "Multiplicar", "Crear variable"],
+      "options": [
+        "Asignar valor",
+        "Comparar igualdad",
+        "Multiplicar",
+        "Crear variable"
+      ],
       "correct_index": 1
     },
     {
       "question": "¿Qué imprime print(len(\"Python\"))?",
-      "options": ["5", "6", "7", "Error"],
+      "options": [
+        "5",
+        "6",
+        "7",
+        "Error"
+      ],
       "correct_index": 1
     },
     {
       "question": "¿Qué estructura permite ejecutar código solo si se cumple una condición?",
-      "options": ["for", "if", "loop", "repeat"],
+      "options": [
+        "for",
+        "if",
+        "loop",
+        "repeat"
+      ],
       "correct_index": 1
     },
     {
       "question": "¿Cuál es el resultado de 10 % 3?",
-      "options": ["3", "1", "0", "10"],
+      "options": [
+        "3",
+        "1",
+        "0",
+        "10"
+      ],
       "correct_index": 1
     },
     {
       "question": "¿Qué imprime este código: print(2 * 3 + 1)?",
-      "options": ["7", "9", "6", "5"],
+      "options": [
+        "7",
+        "9",
+        "6",
+        "5"
+      ],
       "correct_index": 0
     },
     {
       "question": "¿Qué palabra se usa para crear un bucle en Python?",
-      "options": ["loop", "for", "iterate", "cycle"],
+      "options": [
+        "loop",
+        "for",
+        "iterate",
+        "cycle"
+      ],
       "correct_index": 1
     },
     {
       "question": "¿Qué método elimina el último elemento de una lista?",
-      "options": ["delete()", "pop()", "remove()", "clear()"],
+      "options": [
+        "delete()",
+        "pop()",
+        "remove()",
+        "clear()"
+      ],
       "correct_index": 1
     },
     {
       "question": "¿Qué hace break en un bucle?",
-      "options": ["Lo repite", "Lo detiene", "Lo reinicia", "Lo ignora"],
+      "options": [
+        "Lo repite",
+        "Lo detiene",
+        "Lo reinicia",
+        "Lo ignora"
+      ],
       "correct_index": 1
     },
     {
       "question": "¿Qué hace continue en un bucle?",
-      "options": ["Detiene el programa", "Salta a la siguiente iteración", "Borra variables", "Termina el bucle"],
+      "options": [
+        "Detiene el programa",
+        "Salta a la siguiente iteración",
+        "Borra variables",
+        "Termina el bucle"
+      ],
       "correct_index": 1
     },
     {
       "question": "¿Cuál es el resultado de print(5 > 3)?",
-      "options": ["True", "False", "5", "Error"],
+      "options": [
+        "True",
+        "False",
+        "5",
+        "Error"
+      ],
       "correct_index": 0
     },
     {
       "question": "¿Qué palabra clave define una clase en Python?",
-      "options": ["object", "class", "struct", "type"],
+      "options": [
+        "object",
+        "class",
+        "struct",
+        "type"
+      ],
       "correct_index": 1
     },
     {
       "question": "¿Qué hace range(5)?",
-      "options": ["Genera números del 0 al 4", "Genera números del 1 al 5", "Genera solo 5", "Error"],
+      "options": [
+        "Genera números del 0 al 4",
+        "Genera números del 1 al 5",
+        "Genera solo 5",
+        "Error"
+      ],
       "correct_index": 0
     },
     {
       "question": "¿Qué imprime print(\"Hola\" * 2)?",
-      "options": ["HolaHola", "Hola 2", "Error", "2Hola"],
+      "options": [
+        "HolaHola",
+        "Hola 2",
+        "Error",
+        "2Hola"
+      ],
+      "correct_index": 0
+    },
+    {
+      "question": "¿Qué es el polimorfismo en Programación Orientada a Objetos?",
+      "options": [
+        "Ocultar datos",
+        "Múltiples formas para un método",
+        "Herencia múltiple",
+        "Instanciar clases"
+      ],
+      "correct_index": 1
+    },
+    {
+      "question": "¿Qué estructura de datos usa el principio LIFO (Last In, First Out)?",
+      "options": [
+        "Cola (Queue)",
+        "Pila (Stack)",
+        "Árbol",
+        "Grafo"
+      ],
+      "correct_index": 1
+    },
+    {
+      "question": "En bases de datos SQL, ¿qué cláusula se usa para filtrar registros?",
+      "options": [
+        "ORDER BY",
+        "GROUP BY",
+        "WHERE",
+        "SELECT"
+      ],
+      "correct_index": 2
+    },
+    {
+      "question": "¿Cuál de las siguientes es una complejidad de tiempo lineal en notación Big O?",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n^2)"
+      ],
+      "correct_index": 2
+    },
+    {
+      "question": "¿Qué patrón de diseño asegura que una clase tenga solo una instancia global?",
+      "options": [
+        "Factory",
+        "Observer",
+        "Singleton",
+        "Decorator"
+      ],
+      "correct_index": 2
+    },
+    {
+      "question": "¿Qué comando de Git guarda los cambios de forma permanente en el historial local?",
+      "options": [
+        "git push",
+        "git commit",
+        "git add",
+        "git pull"
+      ],
+      "correct_index": 1
+    },
+    {
+      "question": "¿En qué paradigma de programación se basa principalmente Haskell o Lisp?",
+      "options": [
+        "Orientado a objetos",
+        "Imperativo",
+        "Funcional",
+        "Lógico"
+      ],
+      "correct_index": 2
+    },
+    {
+      "question": "¿Qué significa la sigla API?",
+      "options": [
+        "Automated Program Interface",
+        "Application Programming Interface",
+        "Advanced Parsing Integration",
+        "Asynchronous Protocol Interface"
+      ],
+      "correct_index": 1
+    },
+    {
+      "question": "¿Cuál es una diferencia clave entre una clase abstracta y una interfaz en Java?",
+      "options": [
+        "Las interfaces tienen constructores",
+        "Las clases abstractas no tienen métodos",
+        "Se pueden implementar múltiples interfaces pero heredar de una sola clase abstracta",
+        "No hay diferencia"
+      ],
+      "correct_index": 2
+    },
+    {
+      "question": "¿Qué significa el acrónimo DRY en buenas prácticas de programación?",
+      "options": [
+        "Don't Repeat Yourself",
+        "Data Requirements Yield",
+        "Do Run Yonder",
+        "Daily Review Yearly"
+      ],
       "correct_index": 0
     }
   ],
@@ -156,37 +496,72 @@
     },
     {
       "question": "¿Qué estructura almacena pares clave-valor?",
-      "options": ["Lista", "Tupla", "Diccionario", "Set"],
+      "options": [
+        "Lista",
+        "Tupla",
+        "Diccionario",
+        "Set"
+      ],
       "correct_index": 2
     },
     {
       "question": "¿Qué imprime bool(0)?",
-      "options": ["True", "False", "0", "Error"],
+      "options": [
+        "True",
+        "False",
+        "0",
+        "Error"
+      ],
       "correct_index": 1
     },
     {
       "question": "¿Qué palabra clave se usa para manejar excepciones?",
-      "options": ["catch", "try", "error", "handle"],
+      "options": [
+        "catch",
+        "try",
+        "error",
+        "handle"
+      ],
       "correct_index": 1
     },
     {
       "question": "¿Qué palabra se usa para capturar una excepción?",
-      "options": ["except", "catch", "error", "handle"],
+      "options": [
+        "except",
+        "catch",
+        "error",
+        "handle"
+      ],
       "correct_index": 0
     },
     {
       "question": "¿Qué hace pass en Python?",
-      "options": ["Detiene el programa", "No hace nada", "Elimina código", "Imprime texto"],
+      "options": [
+        "Detiene el programa",
+        "No hace nada",
+        "Elimina código",
+        "Imprime texto"
+      ],
       "correct_index": 1
     },
     {
       "question": "¿Qué tipo de estructura es (1,2,3)?",
-      "options": ["Lista", "Tupla", "Diccionario", "Set"],
+      "options": [
+        "Lista",
+        "Tupla",
+        "Diccionario",
+        "Set"
+      ],
       "correct_index": 1
     },
     {
       "question": "¿Qué función convierte texto a número entero?",
-      "options": ["str()", "int()", "float()", "num()"],
+      "options": [
+        "str()",
+        "int()",
+        "float()",
+        "num()"
+      ],
       "correct_index": 1
     },
     {
@@ -201,7 +576,12 @@
     },
     {
       "question": "¿Qué palabra clave permite importar módulos?",
-      "options": ["load", "import", "include", "require"],
+      "options": [
+        "load",
+        "import",
+        "include",
+        "require"
+      ],
       "correct_index": 1
     },
     {
@@ -216,12 +596,22 @@
     },
     {
       "question": "¿Qué método elimina un elemento específico de una lista?",
-      "options": ["remove()", "pop()", "delete()", "erase()"],
+      "options": [
+        "remove()",
+        "pop()",
+        "delete()",
+        "erase()"
+      ],
       "correct_index": 0
     },
     {
       "question": "¿Qué devuelve type(5)?",
-      "options": ["int", "number", "float", "type"],
+      "options": [
+        "int",
+        "number",
+        "float",
+        "type"
+      ],
       "correct_index": 0
     },
     {
@@ -233,6 +623,106 @@
         "Ordered Operation Process"
       ],
       "correct_index": 1
+    },
+    {
+      "question": "En arquitectura de microservicios, ¿qué patrón se usa para manejar transacciones distribuidas?",
+      "options": [
+        "Singleton",
+        "Saga",
+        "MVC",
+        "Factory"
+      ],
+      "correct_index": 1
+    },
+    {
+      "question": "¿Qué es un 'Deadlock' en programación concurrente?",
+      "options": [
+        "Un hilo termina exitosamente",
+        "Dos o más hilos se bloquean mutuamente esperando recursos",
+        "Un error de sintaxis en tiempo de compilación",
+        "Liberar memoria no usada agresivamente"
+      ],
+      "correct_index": 1
+    },
+    {
+      "question": "¿Cuál es la ventaja principal de un árbol B (B-Tree) sobre un árbol binario en bases de datos?",
+      "options": [
+        "Menor uso de memoria RAM",
+        "Búsquedas más rápidas en memoria principal",
+        "Menos accesos a disco gracias a nodos con múltiples claves",
+        "Es más fácil de programar desde cero"
+      ],
+      "correct_index": 2
+    },
+    {
+      "question": "¿Qué comando/técnica de Git permite reescribir el historial de commits fusionándolos en uno solo de forma manual?",
+      "options": [
+        "Rebase interactivo (Squash)",
+        "Cherry-pick",
+        "Git flow",
+        "Git merge --no-ff"
+      ],
+      "correct_index": 0
+    },
+    {
+      "question": "¿Qué vulnerabilidad ocurre cuando se inyectan scripts maliciosos del lado del cliente en sitios web benignos?",
+      "options": [
+        "SQL Injection",
+        "CSRF",
+        "XSS (Cross-Site Scripting)",
+        "DDoS"
+      ],
+      "correct_index": 2
+    },
+    {
+      "question": "En el contexto de Docker, ¿qué diferencia fundamental a un contenedor de una Máquina Virtual tradicional?",
+      "options": [
+        "El contenedor incluye un SO completo invitado",
+        "El contenedor comparte el kernel del SO anfitrión",
+        "Los contenedores son más pesados",
+        "Las máquinas virtuales no aíslan procesos"
+      ],
+      "correct_index": 1
+    },
+    {
+      "question": "¿Qué principio SOLID establece que una clase debe tener una, y solo una, razón para cambiar?",
+      "options": [
+        "Open/Closed Principle",
+        "Liskov Substitution",
+        "Interface Segregation",
+        "Single Responsibility Principle"
+      ],
+      "correct_index": 3
+    },
+    {
+      "question": "En criptografía, ¿cuál es la diferencia conceptual principal entre Hashing y Encriptación?",
+      "options": [
+        "El hashing es reversible con una llave",
+        "La encriptación es unidireccional",
+        "El hashing es unidireccional (irreversible por diseño)",
+        "Ambas usan la misma lógica matemática exacta"
+      ],
+      "correct_index": 2
+    },
+    {
+      "question": "¿Qué técnica de optimización de compiladores reemplaza la llamada a una función con el cuerpo de la función misma?",
+      "options": [
+        "Loop unrolling",
+        "Inline expansion (Inlining)",
+        "Dead code elimination",
+        "Constant folding"
+      ],
+      "correct_index": 1
+    },
+    {
+      "question": "¿Cuál de las siguientes es una característica principal del Event Sourcing?",
+      "options": [
+        "Sobrescribir los registros antiguos en la DB",
+        "Almacenar el estado actual únicamente",
+        "Persistir cada cambio de estado como una secuencia inmutable de eventos",
+        "Usar bases de datos relacionales sin índices"
+      ],
+      "correct_index": 2
     }
   ]
 }
